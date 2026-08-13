@@ -1,0 +1,44 @@
+[package]
+name = "e2-ffmpeg-ovo"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "e2_ffmpeg_ovo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+ffmpeg-next = { version = "9.0.0", optional = true }
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "time", "sync", "process", "io-util"] }
+thiserror = "2.0.20"
+anyhow = "1.0.104"
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+log4rs = "1.4.0"
+uuid = { version = "1.24.0", features = ["v4", "serde"] }
+dirs = "6.0.0"
+tar = "0.4.46"
+xz2 = "0.1.7"
+tempfile = "3.27.0"
+regex = "1.13.1"
+tauri-plugin-dialog = "2.7.2"
+tauri-plugin-fs = "2.5.1"
+
+[features]
+default = []
+native-ffmpeg = ["dep:ffmpeg-next"]

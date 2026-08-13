@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: 220 28% 97%;
+  --foreground: 225 18% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 225 18% 14%;
+  --muted: 220 14% 92%;
+  --muted-foreground: 225 8% 42%;
+  --border: 220 14% 86%;
+  --input: 220 14% 84%;
+  --ring: 210 90% 46%;
+  --primary: 210 82% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 26 84% 52%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 152 52% 38%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 48%;
+  --success: 142 62% 36%;
+  --warning: 38 92% 45%;
+  --sidebar: 225 24% 20%;
+  --sidebar-foreground: 220 20% 96%;
+  --sidebar-muted: 225 16% 36%;
+}
+
+.dark {
+  --background: 225 22% 9%;
+  --foreground: 220 18% 94%;
+  --card: 225 20% 12%;
+  --card-foreground: 220 18% 94%;
+  --muted: 225 16% 17%;
+  --muted-foreground: 220 10% 64%;
+  --border: 225 16% 22%;
+  --input: 225 16% 24%;
+  --ring: 205 92% 58%;
+  --primary: 205 88% 54%;
+  --primary-foreground: 225 22% 9%;
+  --secondary: 28 90% 56%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 152 58% 42%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 70% 52%;
+  --success: 142 66% 46%;
+  --warning: 42 94% 54%;
+  --sidebar: 225 26% 13%;
+  --sidebar-foreground: 220 20% 94%;
+  --sidebar-muted: 225 16% 30%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-muted: hsl(var(--sidebar-muted));
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
